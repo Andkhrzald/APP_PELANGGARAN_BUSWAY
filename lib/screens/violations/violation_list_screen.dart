@@ -11,6 +11,7 @@ import '../../core/utils/responsive.dart';
 import '../../models/violation_model.dart';
 import '../../providers/violation_provider.dart';
 import '../../widgets/app_button.dart';
+import '../../widgets/page_header.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/violation_card.dart';
 
@@ -59,32 +60,19 @@ class _ViolationListScreenState extends State<ViolationListScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: Responsive.pagePadding(context),
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Data Pelanggaran', style: AppTypography.headline),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${provider.total} indikasi tercatat',
-                        style: AppTypography.bodyMuted,
-                      ),
-                    ],
-                  ),
-                ),
-                if (provider.hasActiveFilter)
-                  TextButton.icon(
-                    onPressed: () {
-                      _searchController.clear();
-                      provider.clearFilters();
-                    },
-                    icon: const Icon(Icons.filter_alt_off_rounded, size: 16),
-                    label: const Text('Reset'),
-                  ),
-              ],
+            PageHeader(
+              title: 'Data Pelanggaran',
+              subtitle: '${provider.total} indikasi tercatat',
+              trailing: provider.hasActiveFilter
+                  ? TextButton.icon(
+                      onPressed: () {
+                        _searchController.clear();
+                        provider.clearFilters();
+                      },
+                      icon: const Icon(Icons.filter_alt_off_rounded, size: 16),
+                      label: const Text('Reset'),
+                    )
+                  : null,
             ),
             const SizedBox(height: 16),
             TextField(

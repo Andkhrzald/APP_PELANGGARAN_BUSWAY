@@ -46,6 +46,10 @@ class _ViolationDetailScreenState extends State<ViolationDetailScreen> {
             child: Column(
               children: [
                 DetectionPreview(
+                  imageAsset: _showDetection
+                      ? _violation.detectionImageUrl
+                      : _violation.originalImageUrl,
+                  badgeLabel: 'BUKTI',
                   boxes: [
                     PreviewBox(
                       box: _violation.boundingBox,

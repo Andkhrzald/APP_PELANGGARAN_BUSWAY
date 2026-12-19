@@ -56,10 +56,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
                   _Header(
-                    name: user?.name ?? 'Petugas ETLE',
+                    name: user?.name ?? 'Petugas PantauBusway',
                     initials: user?.initials ?? 'PE',
                     unread: unread,
                     onNotificationTap: _openNotifications,
+                    onProfileTap: () => context.read<AppProvider>().setTab(4),
                   ),
                   const SizedBox(height: 20),
                   if (dashboard.error != null && dashboard.data == null)
@@ -113,12 +114,14 @@ class _Header extends StatelessWidget {
     required this.initials,
     required this.unread,
     required this.onNotificationTap,
+    required this.onProfileTap,
   });
 
   final String name;
   final String initials;
   final int unread;
   final VoidCallback onNotificationTap;
+  final VoidCallback onProfileTap;
 
   @override
   Widget build(BuildContext context) {
@@ -201,7 +204,23 @@ class _Header extends StatelessWidget {
           ],
         ),
         const SizedBox(width: 10),
-        AppAvatar(initials: initials),
+        Tooltip(
+          message: 'Buka profil',
+          child: Material(
+            color: Colors.transparent,
+            shape: const CircleBorder(
+              side: BorderSide(color: AppColors.outline),
+            ),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onProfileTap,
+              child: Padding(
+                padding: const EdgeInsets.all(3),
+                child: AppAvatar(initials: initials, size: 38),
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -257,13 +276,13 @@ class _DashboardContent extends StatelessWidget {
                 caption: '${data.pendingCount} menunggu',
               ),
               StatCard(
-                label: 'Kendaraan Motor',
+                label: 'Kendaraan Roda 2',
                 value: '${data.motorcycleCount}',
                 icon: Icons.two_wheeler_rounded,
                 accent: AppColors.warning,
               ),
               StatCard(
-                label: 'Kendaraan Mobil',
+                label: 'Kendaraan Roda 4',
                 value: '${data.carCount}',
                 icon: Icons.directions_car_rounded,
                 accent: AppColors.success,

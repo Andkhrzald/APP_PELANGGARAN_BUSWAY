@@ -4,6 +4,13 @@ import '../../models/violation_model.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/main_shell.dart';
 import '../../screens/notifications/notification_screen.dart';
+import '../../screens/profile/change_password_screen.dart';
+import '../../screens/profile/edit_profile_screen.dart';
+import '../../screens/settings/about_screen.dart';
+import '../../screens/settings/help_screen.dart';
+import '../../screens/settings/privacy_policy_screen.dart';
+import '../../screens/settings/settings_screen.dart';
+import '../../screens/settings/terms_screen.dart';
 import '../../screens/splash/splash_screen.dart';
 import '../../screens/violations/violation_detail_screen.dart';
 import 'app_routes.dart';
@@ -19,6 +26,20 @@ abstract final class AppRouter {
         return _page(const MainShell(), settings);
       case AppRoutes.notifications:
         return _page(const NotificationScreen(), settings);
+      case AppRoutes.editProfile:
+        return _page(const EditProfileScreen(), settings);
+      case AppRoutes.changePassword:
+        return _page(const ChangePasswordScreen(), settings);
+      case AppRoutes.settings:
+        return _page(const SettingsScreen(), settings);
+      case AppRoutes.about:
+        return _page(const AboutScreen(), settings);
+      case AppRoutes.help:
+        return _page(const HelpScreen(), settings);
+      case AppRoutes.privacyPolicy:
+        return _page(const PrivacyPolicyScreen(), settings);
+      case AppRoutes.terms:
+        return _page(const TermsScreen(), settings);
       case AppRoutes.violationDetail:
         final argument = settings.arguments;
         if (argument is ViolationModel) {

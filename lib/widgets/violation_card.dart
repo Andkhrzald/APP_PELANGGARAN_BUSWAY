@@ -40,7 +40,10 @@ class ViolationCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _Thumbnail(vehicleType: violation.vehicleType),
+                _Thumbnail(
+                  vehicleType: violation.vehicleType,
+                  imageAsset: violation.detectionImageUrl,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -150,53 +153,64 @@ class ViolationCard extends StatelessWidget {
 }
 
 class _Thumbnail extends StatelessWidget {
-  const _Thumbnail({required this.vehicleType});
+  const _Thumbnail({required this.vehicleType, this.imageAsset});
 
   final VehicleType vehicleType;
+  final String? imageAsset;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 64,
-      height: 68,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AppColors.navy.withValues(alpha: 0.9),
-            AppColors.blue.withValues(alpha: 0.75),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 14,
-            child: Icon(
-              vehicleType == VehicleType.car
-                  ? Icons.directions_car_rounded
-                  : Icons.two_wheeler_rounded,
-              color: Colors.white.withValues(alpha: 0.9),
-              size: 28,
-            ),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        width: 64,
+        height: 68,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              AppColors.navy.withValues(alpha: 0.9),
+              AppColors.blue.withValues(alpha: 0.75),
+            ],
           ),
-          Positioned(
-            left: 8,
-            right: 8,
-            bottom: 9,
-            child: Container(
-              height: 3,
-              decoration: BoxDecoration(
-                color: AppColors.warning.withValues(alpha: 0.9),
-                borderRadius: BorderRadius.circular(2),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (imageAsset != null)
+              Image.asset(
+                imageAsset!,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              )
+            else
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 14,
+                child: Icon(
+                  vehicleType == VehicleType.car
+                      ? Icons.directions_car_rounded
+                      : Icons.two_wheeler_rounded,
+                  color: Colors.white.withValues(alpha: 0.9),
+                  size: 28,
+                ),
+              ),
+            Positioned(
+              left: 8,
+              right: 8,
+              bottom: 9,
+              child: Container(
+                height: 3,
+                decoration: BoxDecoration(
+                  color: AppColors.warning.withValues(alpha: 0.9),
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/constants/app_colors.dart';
+import '../core/constants/app_strings.dart';
 import '../core/theme/app_typography.dart';
 
 class AppLogo extends StatelessWidget {
@@ -51,7 +52,7 @@ class AppLogo extends StatelessWidget {
         mark,
         const SizedBox(height: 16),
         Text(
-          'ETLE Smart Detection',
+          AppStrings.appName,
           textAlign: TextAlign.center,
           style: AppTypography.title.copyWith(
             color: titleColor,
@@ -60,7 +61,7 @@ class AppLogo extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'Pemantauan Pelanggaran Jalur Busway',
+          AppStrings.tagline,
           textAlign: TextAlign.center,
           style: AppTypography.caption.copyWith(color: subtitleColor),
         ),

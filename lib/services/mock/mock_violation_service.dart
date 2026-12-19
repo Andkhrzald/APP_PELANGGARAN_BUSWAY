@@ -1,12 +1,12 @@
 import '../../core/config/app_config.dart';
+import '../../models/simulation_model.dart';
 import '../../models/violation_model.dart';
 import '../service_exception.dart';
 import '../violation_service.dart';
-import 'mock_data.dart';
 
 class MockViolationService implements ViolationService {
-  MockViolationService()
-    : _items = MockData.createViolations()
+  MockViolationService([SimulationDataset? dataset])
+    : _items = (dataset ?? SimulationDataset.empty).buildViolations()
         ..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
 
   final List<ViolationModel> _items;

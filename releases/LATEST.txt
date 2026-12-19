@@ -1,0 +1,7 @@
+Version: 1.0.0+1
+VersionName: 1.0.0
+VersionCode: 1
+ReleaseDate: 2026-12-19
+APK: v1.0.0+1/PantauBusway-v1.0.0+1-release.apk
+SizeBytes: 110832644
+SHA256: 1938255850e34ebf44fabf792d5769f86730681ac542de571558fd82072144a4

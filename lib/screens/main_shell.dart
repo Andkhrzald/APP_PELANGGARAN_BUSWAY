@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/app_provider.dart';
 import '../providers/notification_provider.dart';
+import '../providers/preferences_provider.dart';
 import '../widgets/bottom_navbar.dart';
 import 'dashboard/dashboard_screen.dart';
 import 'monitoring/live_monitoring_screen.dart';
@@ -30,7 +31,10 @@ class _MainShellState extends State<MainShell> {
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppProvider>();
-    final unread = context.watch<NotificationProvider>().unreadCount;
+    final prefs = context.watch<PreferencesProvider>();
+    final unread = prefs.notificationsEnabled
+        ? context.watch<NotificationProvider>().unreadCount
+        : 0;
     final screens = <Widget>[
       const DashboardScreen(),
       LiveMonitoringScreen(active: app.tabIndex == 1),

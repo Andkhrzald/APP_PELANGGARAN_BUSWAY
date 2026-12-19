@@ -10,4 +10,18 @@ abstract class AuthService {
   Future<UserModel?> restoreSession();
 
   Future<void> logout();
+
+  Future<UserModel> updateProfile({
+    required UserModel user,
+    required String name,
+    required String email,
+  });
+
+  Future<void> changePassword({
+    required String email,
+    required String currentPassword,
+    required String newPassword,
+  });
+
+  Future<void> resetPassword({required String email});
 }

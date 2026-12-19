@@ -1,5 +1,5 @@
 name: etle_smart_detection
-description: "ETLE Smart Detection - Traffic Violation Monitoring"
+description: "PantauBusway - Simulasi Pemantauan Jalur Busway"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -42,6 +42,7 @@ dependencies:
   shared_preferences: ^2.5.6
   flutter_dotenv: ^6.0.1
   intl: ^0.20.3
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +68,9 @@ flutter:
 
   assets:
     - .env
+    - assets/videos/
+    - assets/demo/
+    - assets/demo/snapshots/
 
   fonts:
     - family: Inter

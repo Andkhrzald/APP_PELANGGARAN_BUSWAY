@@ -22,13 +22,13 @@ abstract final class Validators {
     return null;
   }
 
-  static String? newPassword(String? value) {
+  static String? newPassword(String? value, {String? currentPassword}) {
     final base = password(value);
-    if (base != null) {
-      return base;
-    }
-    if ((value ?? '') == 'etle12345') {
-      return 'Password baru tidak boleh sama dengan password lama';
+    if (base != null) return base;
+    if (currentPassword != null &&
+        currentPassword.isNotEmpty &&
+        value == currentPassword) {
+      return 'Password baru harus berbeda dari password lama';
     }
     return null;
   }

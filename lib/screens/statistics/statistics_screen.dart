@@ -10,6 +10,7 @@ import '../../providers/statistics_provider.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/charts/vehicle_donut_chart.dart';
 import '../../widgets/charts/violation_line_chart.dart';
+import '../../widgets/page_header.dart';
 import '../../widgets/section_header.dart';
 import '../../widgets/state_views.dart';
 
@@ -41,11 +42,9 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: Responsive.pagePadding(context),
           children: [
-            Text('Statistik', style: AppTypography.headline),
-            const SizedBox(height: 2),
-            Text(
-              'Analisis tren pelanggaran dan komposisi kendaraan',
-              style: AppTypography.bodyMuted,
+            const PageHeader(
+              title: 'Statistik',
+              subtitle: 'Analisis tren pelanggaran dan komposisi kendaraan',
             ),
             const SizedBox(height: 18),
             if (provider.error != null && data == null)
@@ -241,7 +240,7 @@ class _StatisticsBody extends StatelessWidget {
         const SizedBox(height: 10),
         Center(
           child: Text(
-            'Data mock • diperbarui otomatis saat backend terhubung',
+            'Data simulasi YOLO • video demo, bukan CCTV aktual',
             style: AppTypography.labelSmall.copyWith(
               color: AppColors.textMuted,
             ),

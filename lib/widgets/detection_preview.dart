@@ -27,6 +27,8 @@ class DetectionPreview extends StatelessWidget {
     this.aspectRatio = 16 / 9,
     this.badge,
     this.footer,
+    this.imageAsset,
+    this.badgeLabel = 'CCTV',
   });
 
   final List<PreviewBox> boxes;
@@ -34,6 +36,8 @@ class DetectionPreview extends StatelessWidget {
   final double aspectRatio;
   final Widget? badge;
   final Widget? footer;
+  final String? imageAsset;
+  final String badgeLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -44,8 +48,21 @@ class DetectionPreview extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
+            if (imageAsset != null)
+              Image.asset(
+                imageAsset!,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => CustomPaint(
+                  painter: _CctvPainter(boxes: showOverlay ? boxes : const []),
+                ),
+              )
+            else
+              const SizedBox.shrink(),
             CustomPaint(
-              painter: _CctvPainter(boxes: showOverlay ? boxes : const []),
+              painter: _CctvPainter(
+                boxes: showOverlay ? boxes : const [],
+                drawBackground: imageAsset == null,
+              ),
             ),
             const DecoratedBox(
               decoration: BoxDecoration(
@@ -84,7 +101,7 @@ class DetectionPreview extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      'CCTV',
+                      badgeLabel,
                       style: AppTypography.labelSmall.copyWith(
                         color: Colors.white,
                         fontSize: 9,
@@ -105,78 +122,81 @@ class DetectionPreview extends StatelessWidget {
 }
 
 class _CctvPainter extends CustomPainter {
-  _CctvPainter({required this.boxes});
+  _CctvPainter({required this.boxes, this.drawBackground = true});
 
   final List<PreviewBox> boxes;
+  final bool drawBackground;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final background = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color(0xFF1B2C40), Color(0xFF0D1B2A)],
-      ).createShader(Offset.zero & size);
-    canvas.drawRect(Offset.zero & size, background);
+    if (drawBackground) {
+      final background = Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF1B2C40), Color(0xFF0D1B2A)],
+        ).createShader(Offset.zero & size);
+      canvas.drawRect(Offset.zero & size, background);
 
-    final horizon = size.height * 0.30;
-    final road = Path()
-      ..moveTo(size.width * 0.18, size.height)
-      ..lineTo(size.width * 0.40, horizon)
-      ..lineTo(size.width * 0.60, horizon)
-      ..lineTo(size.width * 0.82, size.height)
-      ..close();
-    canvas.drawPath(road, Paint()..color = const Color(0xFF2D3B4A));
+      final horizon = size.height * 0.30;
+      final road = Path()
+        ..moveTo(size.width * 0.18, size.height)
+        ..lineTo(size.width * 0.40, horizon)
+        ..lineTo(size.width * 0.60, horizon)
+        ..lineTo(size.width * 0.82, size.height)
+        ..close();
+      canvas.drawPath(road, Paint()..color = const Color(0xFF2D3B4A));
 
-    final busway = Path()
-      ..moveTo(size.width * 0.50, size.height)
-      ..lineTo(size.width * 0.50, horizon)
-      ..lineTo(size.width * 0.60, horizon)
-      ..lineTo(size.width * 0.70, size.height)
-      ..close();
-    canvas.drawPath(
-      busway,
-      Paint()..color = AppColors.warning.withValues(alpha: 0.18),
-    );
+      final busway = Path()
+        ..moveTo(size.width * 0.50, size.height)
+        ..lineTo(size.width * 0.50, horizon)
+        ..lineTo(size.width * 0.60, horizon)
+        ..lineTo(size.width * 0.70, size.height)
+        ..close();
+      canvas.drawPath(
+        busway,
+        Paint()..color = AppColors.warning.withValues(alpha: 0.18),
+      );
 
-    final buswayBorder = Paint()
-      ..color = AppColors.warning.withValues(alpha: 0.6)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    canvas.drawLine(
-      Offset(size.width * 0.50, horizon),
-      Offset(size.width * 0.50, size.height),
-      buswayBorder,
-    );
-    canvas.drawLine(
-      Offset(size.width * 0.60, horizon),
-      Offset(size.width * 0.70, size.height),
-      buswayBorder,
-    );
-
-    final lanePaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.28)
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
-    for (var i = 1; i <= 3; i++) {
-      final t = i / 4;
-      final xTop = size.width * (0.40 + 0.20 * t);
-      final xBottom = size.width * (0.18 + 0.64 * t);
+      final buswayBorder = Paint()
+        ..color = AppColors.warning.withValues(alpha: 0.6)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5;
       canvas.drawLine(
-        Offset(xTop, horizon + 6),
-        Offset(xBottom, size.height),
-        lanePaint,
+        Offset(size.width * 0.50, horizon),
+        Offset(size.width * 0.50, size.height),
+        buswayBorder,
+      );
+      canvas.drawLine(
+        Offset(size.width * 0.60, horizon),
+        Offset(size.width * 0.70, size.height),
+        buswayBorder,
+      );
+
+      final lanePaint = Paint()
+        ..color = Colors.white.withValues(alpha: 0.28)
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round;
+      for (var i = 1; i <= 3; i++) {
+        final t = i / 4;
+        final xTop = size.width * (0.40 + 0.20 * t);
+        final xBottom = size.width * (0.18 + 0.64 * t);
+        canvas.drawLine(
+          Offset(xTop, horizon + 6),
+          Offset(xBottom, size.height),
+          lanePaint,
+        );
+      }
+
+      final stopLine = Paint()
+        ..color = Colors.white.withValues(alpha: 0.35)
+        ..strokeWidth = 3;
+      canvas.drawLine(
+        Offset(size.width * 0.42, size.height * 0.62),
+        Offset(size.width * 0.60, size.height * 0.62),
+        stopLine,
       );
     }
-
-    final stopLine = Paint()
-      ..color = Colors.white.withValues(alpha: 0.35)
-      ..strokeWidth = 3;
-    canvas.drawLine(
-      Offset(size.width * 0.42, size.height * 0.62),
-      Offset(size.width * 0.60, size.height * 0.62),
-      stopLine,
-    );
 
     for (final item in boxes) {
       final rect = Rect.fromLTWH(
@@ -226,15 +246,18 @@ class _CctvPainter extends CustomPainter {
       painter.paint(canvas, Offset(rect.left + 5, rect.top - labelHeight + 3));
     }
 
-    final scan = Paint()
-      ..color = Colors.white.withValues(alpha: 0.03)
-      ..strokeWidth = 1;
-    for (var y = 0.0; y < size.height; y += 3) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), scan);
+    if (drawBackground) {
+      final scan = Paint()
+        ..color = Colors.white.withValues(alpha: 0.03)
+        ..strokeWidth = 1;
+      for (var y = 0.0; y < size.height; y += 3) {
+        canvas.drawLine(Offset(0, y), Offset(size.width, y), scan);
+      }
     }
   }
 
   @override
   bool shouldRepaint(covariant _CctvPainter oldDelegate) =>
-      oldDelegate.boxes != boxes;
+      oldDelegate.boxes != boxes ||
+      oldDelegate.drawBackground != drawBackground;
 }

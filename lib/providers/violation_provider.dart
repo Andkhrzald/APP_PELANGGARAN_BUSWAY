@@ -141,4 +141,14 @@ class ViolationProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  Future<ViolationModel?> findById(String id) async {
+    try {
+      return await _service.fetchById(id);
+    } on ServiceException {
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
 }

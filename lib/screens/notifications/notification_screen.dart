@@ -3,12 +3,14 @@ import 'package:provider/provider.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_radius.dart';
+import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../core/utils/responsive.dart';
 import '../../models/notification_model.dart';
 import '../../providers/app_provider.dart';
 import '../../providers/notification_provider.dart';
+import '../../providers/preferences_provider.dart';
 import '../../providers/violation_provider.dart';
 import '../../widgets/state_views.dart';
 
@@ -32,6 +34,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<NotificationProvider>();
+    final prefs = context.watch<PreferencesProvider>();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Notifikasi'),
@@ -48,10 +51,73 @@ class _NotificationScreenState extends State<NotificationScreen> {
           const SizedBox(width: 4),
         ],
       ),
-      body: RefreshIndicator(
-        color: AppColors.blue,
-        onRefresh: () => provider.load(refresh: true),
-        child: _buildBody(context, provider),
+      body: Column(
+        children: [
+          if (!prefs.notificationsEnabled)
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                Responsive.pagePadding(context).left,
+                4,
+                Responsive.pagePadding(context).right,
+                8,
+              ),
+              child: Material(
+                color: AppColors.warningSoft,
+                borderRadius: AppRadius.mdAll,
+                child: InkWell(
+                  borderRadius: AppRadius.mdAll,
+                  onTap: () =>
+                      Navigator.of(context).pushNamed(AppRoutes.settings),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.notifications_off_outlined,
+                          size: 16,
+                          color: AppColors.warning,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Notifikasi sedang dinonaktifkan di Pengaturan '
+                            'Aplikasi.',
+                            style: AppTypography.labelSmall.copyWith(
+                              color: AppColors.textPrimary,
+                              height: 1.4,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Buka',
+                          style: AppTypography.labelSmall.copyWith(
+                            color: AppColors.blue,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const Icon(
+                          Icons.chevron_right_rounded,
+                          size: 16,
+                          color: AppColors.blue,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          Expanded(
+            child: RefreshIndicator(
+              color: AppColors.blue,
+              onRefresh: () => provider.load(refresh: true),
+              child: _buildBody(context, provider),
+            ),
+          ),
+        ],
       ),
     );
   }

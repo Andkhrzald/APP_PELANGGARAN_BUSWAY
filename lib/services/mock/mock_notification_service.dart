@@ -3,8 +3,8 @@ import '../notification_service.dart';
 import 'mock_data.dart';
 
 class MockNotificationService implements NotificationService {
-  MockNotificationService()
-    : _items = MockData.createNotifications()
+  MockNotificationService({int violationCount = 48})
+    : _items = MockData.createNotifications(violationCount: violationCount)
         ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
   final List<NotificationModel> _items;

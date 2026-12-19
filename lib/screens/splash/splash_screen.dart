@@ -131,7 +131,7 @@ class _SplashScreenState extends State<SplashScreen>
                       ),
                       const SizedBox(height: 14),
                       Text(
-                        'Memeriksa koneksi sistem...',
+                        'Menyiapkan data pemantauan...',
                         style: AppTypography.labelSmall.copyWith(
                           color: Colors.white.withValues(alpha: 0.55),
                         ),
@@ -149,11 +149,11 @@ class _SplashScreenState extends State<SplashScreen>
                 child: Padding(
                   padding: const EdgeInsets.only(bottom: 20),
                   child: Text(
-                    'Prototype Akademik • ETLE Smart Detection',
+                    '${AppStrings.appName} • ${AppStrings.appVersionLabel}',
                     textAlign: TextAlign.center,
                     style: AppTypography.labelSmall.copyWith(
-                      color: Colors.white.withValues(alpha: 0.35),
-                      fontSize: 10,
+                      color: Colors.white.withValues(alpha: 0.4),
+                      fontSize: 10.5,
                     ),
                   ),
                 ),

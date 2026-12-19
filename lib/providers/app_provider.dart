@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-import '../core/constants/app_strings.dart';
 import '../models/user_model.dart';
 import '../services/auth_service.dart';
 import '../services/service_exception.dart';
@@ -32,6 +31,7 @@ class AppProvider extends ChangeNotifier {
       _status = _user == null
           ? AuthStatus.unauthenticated
           : AuthStatus.authenticated;
+      if (_user != null) _tabIndex = 1;
     } catch (_) {
       _status = AuthStatus.unauthenticated;
     }
@@ -53,6 +53,7 @@ class AppProvider extends ChangeNotifier {
         rememberMe: rememberMe,
       );
       _status = AuthStatus.authenticated;
+      _tabIndex = 1;
       _isLoading = false;
       notifyListeners();
       return true;
@@ -89,10 +90,17 @@ class AppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateProfile({required String name, required String email}) {
+  Future<void> updateProfile({
+    required String name,
+    required String email,
+  }) async {
     final current = _user;
     if (current == null) return;
-    _user = current.copyWith(name: name, email: email);
+    _user = await _authService.updateProfile(
+      user: current,
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+    );
     notifyListeners();
   }
 
@@ -100,12 +108,18 @@ class AppProvider extends ChangeNotifier {
     required String currentPassword,
     required String newPassword,
   }) async {
-    await Future<void>.delayed(const Duration(milliseconds: 500));
-    if (currentPassword != AppStrings.demoPassword) {
-      throw const AuthException('Password saat ini tidak sesuai.');
+    final current = _user;
+    if (current == null) {
+      throw const AuthException('Sesi tidak ditemukan. Silakan login kembali.');
     }
-    if (newPassword == currentPassword) {
-      throw const AuthException('Password baru harus berbeda.');
-    }
+    await _authService.changePassword(
+      email: current.email,
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+    );
+  }
+
+  Future<void> resetPassword({required String email}) async {
+    await _authService.resetPassword(email: email.trim().toLowerCase());
   }
 }
